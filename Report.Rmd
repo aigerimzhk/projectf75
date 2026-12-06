@@ -1,6 +1,6 @@
 ---
-title: "Projectf75"
-author: "Aigerim, Peace Njoku, Pavithra, Hasna Alghamdi"
+title: "F75 Trial Interim Report (`r tools::toTitleCase(Sys.getenv('WHICH_CONFIG', 'default'))`)"
+author: "Aigerim Zhakshybaeva, Peace Njoku, Pavithra Sadasivam, Hasna Alghamdi"
 date: "`r Sys.Date()`"
 output:
   html_document: default

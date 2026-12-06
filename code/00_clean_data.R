@@ -4,11 +4,12 @@ library(here)
 library(readr)
 library(dplyr)
 library(labelled)
+library(config)
 
 #---- Read raw data -------
 here::i_am("code/00_clean_data.R")
 
-f75_raw <- read_csv(here("data/f75_interim_raw.csv"),na = c("", "NA"))
+f75_raw <- read_csv(here("data/f75_interim.csv"),na = c("", "NA"))
 
 #---- Create outcome variables -------
 f75_clean <- f75_raw |>
@@ -40,6 +41,16 @@ f75_clean <- f75_clean |>
     arm = "Treatment arm"
   )
 
+
+#---- Read config -------
+WHICH_CONFIG <- Sys.getenv("WHICH_CONFIG", "default")
+config_list <- config::get(config = WHICH_CONFIG, file = here("config.yml"))
+
+#---- Filter by sex -------
+if (config_list$sex != "all") {
+  f75_clean <- f75_clean |>
+    filter(sex == config_list$sex)
+}
 #---- Make readable labels -------
 
 saveRDS(f75_clean, here("data/f75_interim_clean.rds"))
